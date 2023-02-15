@@ -33,6 +33,8 @@ $(call soong_config_set,lyric,camera_hardware,akita)
 $(call soong_config_set,lyric,tuning_product,ripcurrent)
 $(call soong_config_set,google3a_config,target_device,shiba)
 
+DEVICE_PACKAGE_OVERLAYS += device/google/akita/akita/overlay
+
 # Init files
 PRODUCT_COPY_FILES += \
 	device/google/akita/conf/init.akita.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.akita.rc
@@ -155,8 +157,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # WiFi Overlay
 PRODUCT_PACKAGES += \
-	WifiOverlay2024Mid \
-	PixelWifiOverlay2023
+	WifiOverlay2024Mid
 
 # Trusty liboemcrypto.so
 PRODUCT_SOONG_NAMESPACES += vendor/google_devices/akita/prebuilts
