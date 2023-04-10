@@ -24,7 +24,7 @@ $(call inherit-product-if-exists, vendor/google_devices/akita/proprietary/akita/
 
 include device/google/zuma/device-shipping-common.mk
 include device/google/akita/audio/akita/audio-tables.mk
-include device/google/akita/vibrator/cs40l26/device-akita.mk
+include hardware/google/pixel/vibrator/cs40l26/device.mk
 include device/google/gs-common/bcmbt/bluetooth.mk
 include device/google/gs-common/touch/gti/gti.mk
 
@@ -32,6 +32,8 @@ include device/google/gs-common/touch/gti/gti.mk
 $(call soong_config_set,lyric,camera_hardware,akita)
 $(call soong_config_set,lyric,tuning_product,ripcurrent)
 $(call soong_config_set,google3a_config,target_device,shiba)
+
+DEVICE_PACKAGE_OVERLAYS += device/google/akita/akita/overlay
 
 # Init files
 PRODUCT_COPY_FILES += \
@@ -155,8 +157,7 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # WiFi Overlay
 PRODUCT_PACKAGES += \
-	WifiOverlay2024Mid \
-	PixelWifiOverlay2023
+	WifiOverlay2024Mid
 
 # Trusty liboemcrypto.so
 PRODUCT_SOONG_NAMESPACES += vendor/google_devices/akita/prebuilts
@@ -206,3 +207,15 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Disable camera DPM
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.camera.debug.force_dpm_on=0
+
+# Vibrator HAL
+ADAPTIVE_HAPTICS_FEATURE := adaptive_haptics_v1
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.vibrator.hal.supported_primitives=243 \
+    ro.vendor.vibrator.hal.f0.comp.enabled=1 \
+    ro.vendor.vibrator.hal.redc.comp.enabled=0 \
+	persist.vendor.vibrator.hal.context.enable=false \
+	persist.vendor.vibrator.hal.context.scale=40 \
+	persist.vendor.vibrator.hal.context.fade=true \
+	persist.vendor.vibrator.hal.context.cooldowntime=1600 \
+	persist.vendor.vibrator.hal.context.settlingtime=5000
