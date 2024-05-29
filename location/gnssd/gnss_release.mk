@@ -1,44 +1,24 @@
-# only GPS libraries and binaries to the target directory
-GPS_ROOT := device/google/akita/location/gnssd
+# Enable pixel gnss hal service
+include vendor/google/gnss/aidl_service/pixel_gnss_hal.mk
 
 PRODUCT_PACKAGES += \
-    android.hardware.gnss@2.1-impl \
-    vendor.samsung.hardware.gnss@1.0 \
-    vendor.samsung.hardware.gnss@1.0-impl \
-    vendor.samsung.hardware.gnss@1.0-service \
     gnssd \
-    sctd \
-    spad \
-    swcnd \
-    libmptool_json \
-    libmptool_log \
-    libmptool_utils \
-    gnss-aidl-service_IGnssV2_ISlsiGnssV1 \
-    libsensorndkbridge
-
-PRODUCT_PROPERTY_OVERRIDES += \
-    persist.vendor.gnsslog.maxfilesize=256 \
-    persist.vendor.gnsslog.status=0 \
-    exynos.gnss.path.log=/data/vendor/gps/
+    android.hardware.gnss-service \
+    android.hardware.location.gps.prebuilt.xml
 
 PRODUCT_COPY_FILES += \
-	  $(GPS_ROOT)/init.gnss.rc:vendor/etc/init/init.gnss.rc
-
-DEVICE_MANIFEST_FILE += \
-    $(GPS_ROOT)/manifest.xml
-
-PRODUCT_COPY_FILES += \
-    $(GPS_ROOT)/release/ca.pem:vendor/etc/gnss/ca.pem \
-    $(GPS_ROOT)/release/sctd.json:vendor/etc/sctd.json \
-    $(GPS_ROOT)/release/spad.json:vendor/etc/spad.json \
-    $(GPS_ROOT)/release/swcnd.json:vendor/etc/swcnd.json \
-    $(GPS_ROOT)/release/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
-
-#DEVICE_MATRIX_FILE := \
-    $(GPS_ROOT)/compatibility_matrix.xml
+    device/google/akita/location/gnssd/release/ca.pem:vendor/etc/gnss/ca.pem \
+    device/google/akita/location/gnssd/release/kepler.bin:vendor/firmware/kepler.bin
 
 PRODUCT_SOONG_NAMESPACES += \
-    $(GPS_ROOT)
+    device/google/akita/location/gnssd
 
-PRODUCT_COPY_FILES += \
-    $(GPS_ROOT)/release/gps.cfg:vendor/etc/gnss/gps.cfg
+ifneq (,$(filter userdebug eng, $(TARGET_BUILD_VARIANT)))
+    PRODUCT_COPY_FILES += \
+        device/google/akita/location/gnssd/release/gps.cfg:vendor/etc/gnss/gps.cfg
+    PRODUCT_VENDOR_PROPERTIES += \
+        vendor.gps.aol.enabled=true
+else
+    PRODUCT_COPY_FILES += \
+        device/google/akita/location/gnssd/release/gps_user.cfg:vendor/etc/gnss/gps.cfg
+endif
